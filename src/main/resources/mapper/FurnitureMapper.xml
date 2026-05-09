@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.furniture.management.mapper.FurnitureMapper">
+    <resultMap id="FurnitureResultMap" type="com.furniture.management.entity.FurnitureProduct">
+        <id column="id" property="id"/>
+        <result column="product_name" property="productName"/>
+        <result column="product_code" property="productCode"/>
+        <result column="category_id" property="categoryId"/>
+        <result column="category_name" property="categoryName"/>
+        <result column="price" property="price"/>
+        <result column="stock" property="stock"/>
+        <result column="description" property="description"/>
+        <result column="material" property="material"/>
+        <result column="color" property="color"/>
+        <result column="size" property="size"/>
+        <result column="image_url" property="imageUrl"/>
+        <result column="status" property="status"/>
+        <result column="sales_volume" property="salesVolume"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <select id="selectById" resultMap="FurnitureResultMap">
+        SELECT f.*, c.category_name as category_name FROM furniture_product f
+        LEFT JOIN furniture_category c ON f.category_id = c.id
+        WHERE f.id = #{id}
+    </select>
+
+    <select id="selectAll" resultMap="FurnitureResultMap">
+        SELECT f.*, c.category_name as category_name FROM furniture_product f
+        LEFT JOIN furniture_category c ON f.category_id = c.id
+        ORDER BY f.create_time DESC
+    </select>
+
+    <select id="selectByCategory" resultMap="FurnitureResultMap">
+        SELECT f.*, c.category_name as category_name FROM furniture_product f
+        JOIN furniture_category c ON f.category_id = c.id
+        WHERE c.category_name = #{category} AND f.status = 1
+        ORDER BY f.create_time DESC
+    </select>
+
+    <select id="search" resultMap="FurnitureResultMap">
+        SELECT f.*, c.category_name as category_name FROM furniture_product f
+        LEFT JOIN furniture_category c ON f.category_id = c.id
+        WHERE (f.product_name LIKE CONCAT('%', #{keyword}, '%') OR f.description LIKE CONCAT('%', #{keyword}, '%'))
+        AND f.status = 1
+        ORDER BY f.create_time DESC
+    </select>
+
+    <insert id="insert" parameterType="com.furniture.management.entity.FurnitureProduct" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO furniture_product (product_name, product_code, category_id, price, stock, description, material, color, size, image_url, status, sales_volume, create_time, update_time)
+        VALUES (#{productName}, #{productCode}, #{categoryId}, #{price}, #{stock}, #{description}, #{material}, #{color}, #{size}, #{imageUrl}, #{status}, #{salesVolume}, #{createTime}, #{updateTime})
+    </insert>
+
+    <update id="update" parameterType="com.furniture.management.entity.FurnitureProduct">
+        UPDATE furniture_product
+        SET product_name = #{productName}, product_code = #{productCode}, category_id = #{categoryId}, price = #{price}, stock = #{stock},
+            description = #{description}, material = #{material}, color = #{color}, size = #{size}, image_url = #{imageUrl},
+            status = #{status}, sales_volume = #{salesVolume}, update_time = #{updateTime}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="delete">
+        DELETE FROM furniture_product WHERE id = #{id}
+    </delete>
+
+    <update id="updateStock">
+        UPDATE furniture_product SET stock = #{stock} WHERE id = #{id}
+    </update>
+</mapper>

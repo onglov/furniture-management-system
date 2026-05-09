@@ -1,0 +1,17 @@
+# IDEA 本地配置
+.idea/
+*.iml
+*.iws
+
+# 编译输出目录 (Java/Spring Boot)
+target/
+out/
+*.class
+
+# 前端依赖和打包产物 (Vue)
+node_modules/
+dist/
+
+# 日志文件
+*.log
+app.log

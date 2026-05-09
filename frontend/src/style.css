@@ -1,0 +1,52 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", "Microsoft YaHei", Arial, sans-serif;
+  background: #f4f6f8;
+  color: #1f2937;
+}
+
+#app {
+  width: 100%;
+  min-height: 100vh;
+}
+
+.container {
+  width: min(1280px, 100%);
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.header {
+  background: #1f2937;
+  color: #fff;
+  padding: 16px 24px;
+  border-bottom: 4px solid #2f9e75;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.el-table {
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.el-table__header-wrapper th {
+  background: #eef2f6 !important;
+  color: #1f2937 !important;
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 16px;
+  }
+}

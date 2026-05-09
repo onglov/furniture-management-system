@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="base :: html">
+<th:block th:fragment="content">
+    <!-- 详情卡片 -->
+    <div class="card">
+        <div class="detail-info">
+            <div class="info-item">
+                <span class="info-label">ID</span>
+                <span class="info-value" th:text="${role.id}"></span>
+            </div>
+            
+            <div class="info-item">
+                <span class="info-label">角色名称</span>
+                <span class="info-value" th:text="${role.roleName}"></span>
+            </div>
+            
+            <div class="info-item">
+                <span class="info-label">角色描述</span>
+                <span class="info-value" th:text="${role.roleDesc}"></span>
+            </div>
+            
+            <div class="info-item">
+                <span class="info-label">创建时间</span>
+                <span class="info-value" th:text="${#dates.format(new java.util.Date(role.createTime), 'yyyy-MM-dd HH:mm:ss')}"></span>
+            </div>
+        </div>
+        
+        <div class="btn-container" style="display: flex; gap: 1rem; margin-top: 2rem; padding-top: 1.5rem; border-top: 2px solid #e9ecef;">
+            <a th:href="@{/role/edit/{id}(id=${role.id})}" class="btn btn-warning">
+                <i class="fas fa-edit"></i> 编辑
+            </a>
+            <a href="/role" class="btn btn-secondary">
+                <i class="fas fa-arrow-left"></i> 返回列表
+            </a>
+        </div>
+    </div>
+</th:block>
+</html>

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.furniture.management.mapper.AnnouncementMapper">
+    
+    <resultMap id="AnnouncementResultMap" type="com.furniture.management.entity.Announcement">
+        <id column="id" property="id"/>
+        <result column="title" property="title"/>
+        <result column="content" property="content"/>
+        <result column="user_id" property="userId"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+        <result column="status" property="status"/>
+    </resultMap>
+    
+    <!-- 根据ID查询公告 -->
+    <select id="selectById" resultMap="AnnouncementResultMap">
+        SELECT id, title, content, user_id, create_time, update_time, status
+        FROM announcement
+        WHERE id = #{id}
+    </select>
+    
+    <!-- 查询所有公告 -->
+    <select id="selectAll" resultMap="AnnouncementResultMap">
+        SELECT id, title, content, user_id, create_time, update_time, status
+        FROM announcement
+        ORDER BY create_time DESC
+    </select>
+    
+    <!-- 查询所有活跃公告 -->
+    <select id="selectActive" resultMap="AnnouncementResultMap">
+        SELECT id, title, content, user_id, create_time, update_time, status
+        FROM announcement
+        WHERE status = 1
+        ORDER BY create_time DESC
+    </select>
+    
+    <!-- 插入公告 -->
+    <insert id="insert" parameterType="com.furniture.management.entity.Announcement" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO announcement (title, content, user_id, create_time, update_time, status)
+        VALUES (#{title}, #{content}, #{userId}, #{createTime}, #{updateTime}, #{status})
+    </insert>
+    
+    <!-- 更新公告 -->
+    <update id="update" parameterType="com.furniture.management.entity.Announcement">
+        UPDATE announcement
+        SET title = #{title}, content = #{content}, user_id = #{userId}, update_time = #{updateTime}, status = #{status}
+        WHERE id = #{id}
+    </update>
+    
+    <!-- 删除公告 -->
+    <delete id="delete">
+        DELETE FROM announcement WHERE id = #{id}
+    </delete>
+</mapper>

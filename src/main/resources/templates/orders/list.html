@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="base :: html">
+<th:block th:fragment="content">
+    <!-- 订单列表 -->
+    <div class="card">
+        <div class="card-header">
+            <h3><i class="fas fa-shopping-cart me-2"></i>订单管理</h3>
+            <a href="/order/create" class="btn btn-primary">
+                <i class="fas fa-plus"></i> 添加订单
+            </a>
+        </div>
+        
+        <!-- 搜索栏 -->
+        <div class="search-container">
+            <form th:action="@{/order/search}" method="get" style="display: flex; width: 100%; gap: 1rem;">
+                <input type="text" name="keyword" class="search-input" placeholder="搜索订单号或客户名称...">
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-search"></i> 搜索
+                </button>
+            </form>
+        </div>
+        
+        <!-- 表格容器 -->
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>订单号</th>
+                        <th>客户名称</th>
+                        <th>订单金额</th>
+                        <th>订单状态</th>
+                        <th>创建时间</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="order : ${orders}">
+                        <td th:text="${order.id}"></td>
+                        <td th:text="${order.orderNo}"></td>
+                        <td th:text="${order.userName}"></td>
+                        <td th:text="|¥${#numbers.formatDecimal(order.totalAmount, 0, 'COMMA', 2, 'POINT')}|"></td>
+                        <td>
+                            <span th:if="${order.orderStatus == 1}" class="status-badge pending">待付款</span>
+                            <span th:elseif="${order.orderStatus == 2}" class="status-badge">待发货</span>
+                            <span th:elseif="${order.orderStatus == 3}" class="status-badge">已发货</span>
+                            <span th:elseif="${order.orderStatus == 4}" class="status-badge completed">已完成</span>
+                            <span th:elseif="${order.orderStatus == 5}" class="status-badge cancelled">已取消</span>
+                            <span th:else class="status-badge">未知状态</span>
+                        </td>
+                        <td th:text="${#dates.format(new java.util.Date(order.createTime), 'yyyy-MM-dd HH:mm:ss')}"></td>
+                        <td style="display: flex; gap: 0.5rem;">
+                            <a th:href="@{/order/detail/{id}(id=${order.id})}" class="btn btn-secondary">
+                                <i class="fas fa-eye"></i> 查看
+                            </a>
+                            <a th:href="@{/order/edit/{id}(id=${order.id})}" class="btn btn-warning">
+                                <i class="fas fa-edit"></i> 编辑
+                            </a>
+                            <a th:href="@{/order/delete/{id}(id=${order.id})}" class="btn btn-danger" onclick="return confirm('确定要删除该订单吗？');">
+                                <i class="fas fa-trash"></i> 删除
+                            </a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</th:block>
+</html>

@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.furniture.management.mapper.UserMapper">
+    
+    <resultMap id="UserResultMap" type="com.furniture.management.entity.User">
+        <id column="id" property="id"/>
+        <result column="username" property="username"/>
+        <result column="password" property="password"/>
+        <result column="email" property="email"/>
+        <result column="phone" property="phone"/>
+        <result column="status" property="status"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+        <!-- 关联查询角色信息 -->
+        <collection property="roles" ofType="com.furniture.management.entity.Role">
+            <id column="role_id" property="id"/>
+            <result column="role_name" property="roleName"/>
+            <result column="role_description" property="roleDesc"/>
+        </collection>
+    </resultMap>
+    
+    <!-- 角色映射 -->
+    <resultMap id="RoleResultMap" type="com.furniture.management.entity.Role">
+        <id column="role_id" property="id"/>
+        <result column="role_name" property="roleName"/>
+        <result column="role_description" property="roleDesc"/>
+    </resultMap>
+    
+    <!-- 根据用户名查询用户，包含角色信息 -->
+    <select id="selectByUsername" resultMap="UserResultMap">
+        SELECT u.*, r.id as role_id, r.role_name, r.description as role_description
+        FROM user u
+        LEFT JOIN user_role ur ON u.id = ur.user_id
+        LEFT JOIN role r ON ur.role_id = r.id
+        WHERE u.username = #{username}
+    </select>
+    
+    <!-- 根据ID查询用户 -->
+    <select id="selectById" resultMap="UserResultMap">
+        SELECT u.*
+        FROM user u
+        WHERE u.id = #{id}
+    </select>
+    
+    <!-- 查询所有用户 -->
+    <select id="selectAll" resultMap="UserResultMap">
+        SELECT u.*
+        FROM user u
+        ORDER BY u.create_time DESC
+    </select>
+    
+    <!-- 插入用户 -->
+    <insert id="insert" parameterType="com.furniture.management.entity.User" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO user (username, password, email, phone, status, create_time, update_time)
+        VALUES (#{username}, #{password}, #{email}, #{phone}, #{status}, #{createTime}, #{updateTime})
+    </insert>
+    
+    <!-- 更新用户 -->
+    <update id="update" parameterType="com.furniture.management.entity.User">
+        UPDATE user
+        SET username = #{username}, password = #{password}, email = #{email}, 
+            phone = #{phone}, status = #{status}, update_time = #{updateTime}
+        WHERE id = #{id}
+    </update>
+    
+    <!-- 删除用户 -->
+    <delete id="delete">
+        DELETE FROM user WHERE id = #{id}
+    </delete>
+    
+    <!-- 根据角色ID查询用户 -->
+    <select id="selectByRoleId" resultMap="UserResultMap">
+        SELECT u.* FROM user u
+        JOIN user_role ur ON u.id = ur.user_id
+        WHERE ur.role_id = #{roleId}
+    </select>
+    
+    <!-- 分配角色 -->
+    <insert id="assignRoles">
+        INSERT INTO user_role (user_id, role_id)
+        VALUES 
+        <foreach collection="roleIds" item="roleId" separator=",">
+            (#{userId}, #{roleId})
+        </foreach>
+    </insert>
+</mapper>

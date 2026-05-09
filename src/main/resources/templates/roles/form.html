@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="base :: html">
+<th:block th:fragment="content">
+    <!-- 表单容器 -->
+    <div class="card">
+        <form th:action="@{/role}" method="post" th:object="${role}">
+            <input type="hidden" th:field="*{id}">
+            
+            <div class="form-group">
+                <label for="roleName" class="form-label">角色名称</label>
+                <input type="text" class="form-control" id="roleName" th:field="*{roleName}" required placeholder="请输入角色名称">
+            </div>
+            
+            <div class="form-group">
+                <label for="roleDesc" class="form-label">角色描述</label>
+                <textarea class="form-control" id="roleDesc" th:field="*{roleDesc}" placeholder="请输入角色描述"></textarea>
+            </div>
+            
+            <div class="btn-container" style="display: flex; gap: 1rem; justify-content: center; margin-top: 2rem; padding-top: 1.5rem; border-top: 2px solid #e9ecef;">
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save"></i> 保存
+                </button>
+                <a href="/role" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> 返回列表
+                </a>
+            </div>
+        </form>
+    </div>
+</th:block>
+</html>

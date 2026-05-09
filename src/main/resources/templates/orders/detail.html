@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>订单详情</title>
+    <style>
+        .container {
+            width: 60%;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        h2 {
+            margin-bottom: 20px;
+        }
+        .detail-info {
+            margin: 20px 0;
+        }
+        .info-item {
+            margin-bottom: 15px;
+        }
+        .info-label {
+            font-weight: bold;
+            display: inline-block;
+            width: 120px;
+        }
+        .btn {
+            padding: 8px 15px;
+            text-decoration: none;
+            margin-right: 10px;
+            border-radius: 3px;
+            color: white;
+        }
+        .btn-primary {
+            background-color: #007bff;
+        }
+        .btn-secondary {
+            background-color: #6c757d;
+        }
+        .badge {
+            padding: 3px 6px;
+            border-radius: 10px;
+            font-size: 12px;
+        }
+        .badge-success {
+            background-color: #28a745;
+            color: white;
+        }
+        .badge-warning {
+            background-color: #ffc107;
+            color: white;
+        }
+        .badge-danger {
+            background-color: #dc3545;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>订单详情</h2>
+        <div class="detail-info">
+            <div class="info-item">
+                <span class="info-label">订单ID:</span>
+                <span th:text="${order.id}"></span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">订单编号:</span>
+                <span th:text="${order.orderNo}"></span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">用户ID:</span>
+                <span th:text="${order.userId}"></span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">总金额:</span>
+                <span th:text="${order.totalAmount}"></span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">订单状态:</span>
+                <span th:if="${order.orderStatus == 1}" class="badge badge-success">待付款</span>
+                <span th:elseif="${order.orderStatus == 2}" class="badge badge-warning">待发货</span>
+                <span th:elseif="${order.orderStatus == 3}" class="badge badge-primary">已发货</span>
+                <span th:elseif="${order.orderStatus == 4}" class="badge badge-success">已完成</span>
+                <span th:else class="badge badge-danger">已取消</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">创建时间:</span>
+                <span th:text="${#dates.format(new java.util.Date(order.createTime), 'yyyy-MM-dd HH:mm:ss')}"></span>
+            </div>
+        </div>
+        <a th:href="@{/order/edit/{id}(id=${order.id})}" class="btn btn-primary">编辑</a>
+        <a href="/order" class="btn btn-secondary">返回列表</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="base :: html">
+<th:block th:fragment="content">
+    <!-- 搜索栏 -->
+    <div class="search-container">
+        <form th:action="@{/permission/search}" method="get" style="display: flex; width: 100%; gap: 1rem;">
+            <input type="text" name="keyword" class="search-input" placeholder="搜索权限名称或描述...">
+            <button type="submit" class="btn btn-primary">
+                <i class="fas fa-search"></i> 搜索
+            </button>
+        </form>
+    </div>
+    
+    <!-- 权限列表 -->
+    <div class="card">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>权限名称</th>
+                    <th>权限标识</th>
+                    <th>描述</th>
+                    <th>创建时间</th>
+                    <th>操作</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="permission : ${permissions}">
+                    <td th:text="${permission.id}"></td>
+                    <td th:text="${permission.permName}"></td>
+                    <td th:text="${permission.permCode}"></td>
+                    <td th:text="${permission.url}"></td>
+                    <td th:text="${#dates.format(new java.util.Date(permission.createTime), 'yyyy-MM-dd HH:mm:ss')}"></td>
+                    <td>
+                        <a th:href="@{/permission/edit/{id}(id=${permission.id})}" class="btn btn-warning btn-sm">
+                            <i class="fas fa-edit"></i> 编辑
+                        </a>
+                        <a th:href="@{/permission/delete/{id}(id=${permission.id})}" class="btn btn-danger btn-sm" onclick="return confirm('确定要删除该权限吗？');">
+                            <i class="fas fa-trash"></i> 删除
+                        </a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</th:block>
+</html>

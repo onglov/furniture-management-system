@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.furniture.management.mapper.RoleMapper">
+    
+    <resultMap id="RoleResultMap" type="com.furniture.management.entity.Role">
+        <id column="id" property="id"/>
+        <result column="role_name" property="roleName"/>
+        <result column="description" property="roleDesc"/>
+        <result column="status" property="status"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+    
+    <!-- 根据ID查询角色 -->
+    <select id="selectById" resultMap="RoleResultMap">
+        SELECT id, role_name, description, status, create_time, update_time
+        FROM role
+        WHERE id = #{id}
+    </select>
+    
+    <!-- 查询所有角色 -->
+    <select id="selectAll" resultMap="RoleResultMap">
+        SELECT id, role_name, description, status, create_time, update_time
+        FROM role
+        ORDER BY id
+    </select>
+    
+    <!-- 插入角色 -->
+    <insert id="insert" parameterType="com.furniture.management.entity.Role" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO role (role_name, description, status, create_time, update_time)
+        VALUES (#{roleName}, #{roleDesc}, 1, UNIX_TIMESTAMP(), UNIX_TIMESTAMP())
+    </insert>
+    
+    <!-- 更新角色 -->
+    <update id="update" parameterType="com.furniture.management.entity.Role">
+        UPDATE role
+        SET role_name = #{roleName}, description = #{roleDesc}, update_time = UNIX_TIMESTAMP()
+        WHERE id = #{id}
+    </update>
+    
+    <!-- 删除角色 -->
+    <delete id="delete">
+        DELETE FROM role WHERE id = #{id}
+    </delete>
+    
+    <!-- 根据用户ID查询角色 -->
+    <select id="selectByUserId" resultMap="RoleResultMap">
+        SELECT r.id, r.role_name, r.description
+        FROM role r
+        JOIN user_role ur ON r.id = ur.role_id
+        WHERE ur.user_id = #{userId}
+    </select>
+    
+    <!-- 为角色分配权限 -->
+    <insert id="assignPermissions">
+        INSERT INTO role_permission (role_id, permission_id)
+        VALUES 
+        <foreach collection="permissionIds" item="permissionId" separator=",">
+            (#{roleId}, #{permissionId})
+        </foreach>
+    </insert>
+</mapper>

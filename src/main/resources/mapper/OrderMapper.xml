@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.furniture.management.mapper.OrderMapper">
+    <resultMap id="OrderResultMap" type="com.furniture.management.entity.Order">
+        <id column="id" property="id"/>
+        <result column="order_no" property="orderNo"/>
+        <result column="user_id" property="userId"/>
+        <result column="user_name" property="userName"/>
+        <result column="total_amount" property="totalAmount"/>
+        <result column="order_status" property="orderStatus"/>
+        <result column="consignee" property="consignee"/>
+        <result column="consignee_phone" property="consigneePhone"/>
+        <result column="consignee_address" property="consigneeAddress"/>
+        <result column="payment_method" property="paymentMethod"/>
+        <result column="remark" property="remark"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <select id="selectById" resultMap="OrderResultMap">
+        SELECT * FROM orders WHERE id = #{id}
+    </select>
+
+    <select id="selectByOrderNo" resultMap="OrderResultMap">
+        SELECT * FROM orders WHERE order_no = #{orderNo}
+    </select>
+
+    <select id="selectAll" resultMap="OrderResultMap">
+        SELECT * FROM orders ORDER BY create_time DESC
+    </select>
+
+    <select id="selectByUserId" resultMap="OrderResultMap">
+        SELECT * FROM orders WHERE user_id = #{userId} ORDER BY create_time DESC
+    </select>
+
+    <insert id="insert" parameterType="com.furniture.management.entity.Order" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO orders (order_no, user_id, user_name, total_amount, order_status, consignee, consignee_phone, consignee_address, payment_method, remark, create_time, update_time)
+        VALUES (#{orderNo}, #{userId}, #{userName}, #{totalAmount}, #{orderStatus}, #{consignee}, #{consigneePhone}, #{consigneeAddress}, #{paymentMethod}, #{remark}, #{createTime}, #{updateTime})
+    </insert>
+
+    <update id="update" parameterType="com.furniture.management.entity.Order">
+        UPDATE orders
+        SET order_no = #{orderNo}, user_id = #{userId}, user_name = #{userName}, total_amount = #{totalAmount}, order_status = #{orderStatus},
+            consignee = #{consignee}, consignee_phone = #{consigneePhone}, consignee_address = #{consigneeAddress}, payment_method = #{paymentMethod},
+            remark = #{remark}, update_time = #{updateTime}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="delete">
+        DELETE FROM orders WHERE id = #{id}
+    </delete>
+
+    <update id="updateStatus">
+        UPDATE orders SET order_status = #{status} WHERE id = #{orderId}
+    </update>
+    
+    <select id="searchOrders" resultMap="OrderResultMap">
+        SELECT * FROM orders 
+        WHERE order_no LIKE CONCAT('%', #{keyword}, '%') 
+        OR user_name LIKE CONCAT('%', #{keyword}, '%')
+        ORDER BY create_time DESC
+    </select>
+</mapper>

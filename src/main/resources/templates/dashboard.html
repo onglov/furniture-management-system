@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="base :: html">
+<th:block th:fragment="content">
+    <!-- 欢迎区域 -->
+    <div class="welcome-section">
+        <h1>欢迎回来，管理员！</h1>
+        <p>这是系统的主页面，您可以通过左侧导航访问各个功能模块。</p>
+    </div>
+    
+    <!-- 数据统计卡片 -->
+    <div class="stats-cards">
+        <div class="stat-card total-users">
+            <div class="card-icon"><i class="fas fa-users"></i></div>
+            <h5>总用户数</h5>
+            <p class="stat-value" th:text="${totalUsers}"></p>
+        </div>
+        <div class="stat-card total-furniture">
+            <div class="card-icon"><i class="fas fa-couch"></i></div>
+            <h5>家具总数</h5>
+            <p class="stat-value" th:text="${totalFurniture}"></p>
+        </div>
+        <div class="stat-card total-orders">
+            <div class="card-icon"><i class="fas fa-shopping-cart"></i></div>
+            <h5>订单总数</h5>
+            <p class="stat-value" th:text="${totalOrders}"></p>
+        </div>
+        <div class="stat-card today-sales">
+            <div class="card-icon"><i class="fas fa-dollar-sign"></i></div>
+            <h5>今日销售额</h5>
+            <p class="stat-value" th:text="|¥${#numbers.formatDecimal(todaySales, 0, 'COMMA', 2, 'POINT')}|"></p>
+        </div>
+    </div>
+</th:block>
+</html>
